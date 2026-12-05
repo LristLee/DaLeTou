@@ -25,20 +25,17 @@ public class Test {
     
     public static void main(String[] args) {
         long startTime = System.currentTimeMillis();
-        printResult(1);
-//        printResult(1990040141);
-//        printResult(1991041441);
-//        printResult(2023070452);
-//        printResult(1963100690);
-        // printResult(2022071712);
-//        printResult(2026102485);
+        int[] counts = args.length == 0 ? new int[] {1} : new int[args.length];
+        for (int i = 0; i < args.length; i++) {
+            counts[i] = Integer.parseInt(args[i]);
+        }
+        dc.forEachDaLeTouBall(counts, Test::printResult);
         finalPrint();
         long endTime = System.currentTimeMillis();
         System.out.println(endTime - startTime + "ms");
     }
     
-    private static void printResult(int calcuCount) {
-        String res = dc.getDaLeTouBall(calcuCount);
+    private static void printResult(String res) {
         String[] array = res.split(",");
         redSet.add(Integer.parseInt(array[0].trim()));
         redSet.add(Integer.parseInt(array[1].trim()));
